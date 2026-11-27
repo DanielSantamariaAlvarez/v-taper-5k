@@ -85,6 +85,104 @@ export interface DayRoutine {
   recoveryTips?: string[];
 }
 
+export type TrainingMode = 'home' | 'gym';
+
+export type WeightUnit = 'kg' | 'lb';
+
+export type GymExerciseId =
+  | 'G1'
+  | 'G2'
+  | 'G3'
+  | 'G4'
+  | 'G5'
+  | 'G6'
+  | 'G7'
+  | 'G8'
+  | 'G9'
+  | 'G10'
+  | 'G11'
+  | 'G12';
+
+export type GymEquipmentCategory = 'machine' | 'cable' | 'bench';
+
+export type GymSessionId = 'gym_push' | 'gym_pull' | 'gym_vtaper_full';
+
+export interface GymExerciseAlternative {
+  id: string;
+  name: string;
+  equipmentLabel: string;
+  whyItWorks: string;
+  executionSteps: string[];
+  meniscusSafetyNote: string;
+}
+
+export interface GymExerciseDefinition {
+  id: GymExerciseId;
+  code: string;
+  name: string;
+  subtitle: string;
+  equipmentLabel: string;
+  equipmentCategory: GymEquipmentCategory;
+  suggestedRepRange: string;
+  recommendedRestSeconds: number;
+  description: string;
+  executionSteps: string[];
+  meniscusSafetyNote: string;
+  progressionTip: string;
+  primaryMuscles: MuscleGroupId[];
+  secondaryMuscles: MuscleGroupId[];
+  primaryMusclesLabel: string;
+  secondaryMusclesLabel: string;
+  alternatives: GymExerciseAlternative[];
+}
+
+export interface GymPrescriptionItem {
+  exerciseId: GymExerciseId;
+  sets: number;
+  targetRepsLabel: string;
+  defaultReps: number;
+  restSeconds: number;
+}
+
+export interface GymSessionTemplate {
+  id: GymSessionId;
+  sessionNumber: number;
+  shortLabel: string;
+  title: string;
+  subtitle: string;
+  estimatedWeightsMinutes: string;
+  cardioFinisherMinutes: number;
+  cardioTitle: string;
+  cardioGuidance: string[];
+  exercises: GymPrescriptionItem[];
+}
+
+export interface GymSetLog {
+  setNumber: number;
+  weight: number;
+  reps: number;
+  completed: boolean;
+}
+
+export interface GymExerciseLog {
+  exerciseId: GymExerciseId;
+  sets: GymSetLog[];
+}
+
+export interface GymWorkoutLogRecord {
+  id: string;
+  dateIso: string; // YYYY-MM-DD
+  timestamp: string;
+  sessionId: GymSessionId;
+  sessionTitle: string;
+  weightUnit: WeightUnit;
+  exercises: GymExerciseLog[];
+  cardioCompleted: boolean;
+  cardioMinutes: number;
+  cardioNotes?: string;
+  durationSeconds: number;
+}
+
 export interface CompletedSessionRecord {
   id: string;
   dateIso: string; // YYYY-MM-DD
@@ -95,6 +193,10 @@ export interface CompletedSessionRecord {
   totalSetsCompleted: number;
   totalRepsCompleted: number;
   durationSeconds: number;
+  mode?: TrainingMode;
+  cardioMinutes?: number;
+  totalVolume?: number;
+  weightUnit?: WeightUnit;
 }
 
 export interface BodyMeasurementRecord {
@@ -109,6 +211,8 @@ export interface BodyMeasurementRecord {
 export interface PersistedAppData {
   completedSessions: CompletedSessionRecord[];
   measurements: BodyMeasurementRecord[];
+  gymWorkoutLogs?: GymWorkoutLogRecord[];
+  preferredWeightUnit?: WeightUnit;
 }
 
 export interface VolatilePhotoItem {
@@ -119,7 +223,7 @@ export interface VolatilePhotoItem {
   sizeBytes: number;
 }
 
-export type AppTabId = 'dashboard' | 'workout' | 'catalog' | 'progress';
+export type AppTabId = 'dashboard' | 'workout' | 'catalog';
 
 // Ambient Web API type extensions for File System Access API on macOS Chromium browsers
 export interface LocalFileSystemWritableFileStream extends WritableStream {

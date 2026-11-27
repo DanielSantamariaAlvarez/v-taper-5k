@@ -1,12 +1,44 @@
 import {
   BodyMeasurementRecord,
   CompletedSessionRecord,
+  GymExerciseId,
+  GymExerciseLog,
+  GymSessionId,
+  GymWorkoutLogRecord,
   PersistedAppData,
+  TrainingMode,
+  WeightUnit,
 } from '../types/workout';
 
 // Storage key strictly reserved for numerical workout history and body measurements.
 // PRIVACY RULE: Zero images or photo blobs are ever stored in localStorage or IndexedDB.
 const STORAGE_KEY = 'vtaper_5k_numerical_data_v1';
+const TRAINING_MODE_KEY = 'vtaper_5k_training_mode_v1';
+
+// Loads persisted UI training mode ('home' | 'gym')
+export function loadTrainingMode(): TrainingMode {
+  if (typeof window === 'undefined') {
+    return 'home';
+  }
+  try {
+    const saved = window.localStorage.getItem(TRAINING_MODE_KEY);
+    return saved === 'gym' ? 'gym' : 'home';
+  } catch {
+    return 'home';
+  }
+}
+
+// Saves UI training mode ('home' | 'gym')
+export function saveTrainingMode(mode: TrainingMode): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
+  try {
+    window.localStorage.setItem(TRAINING_MODE_KEY, mode);
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 // Generates default numerical seed data so the portfolio charts and metrics are immediately demonstrable
 export function createDefaultAppData(): PersistedAppData {
@@ -72,6 +104,8 @@ export function createDefaultAppData(): PersistedAppData {
   return {
     completedSessions: initialSessions,
     measurements: initialMeasurements,
+    gymWorkoutLogs: [],
+    preferredWeightUnit: 'kg',
   };
 }
 
@@ -96,10 +130,17 @@ export function loadPersistedAppData(): PersistedAppData {
     const measurements = Array.isArray(parsed.measurements)
       ? parsed.measurements
       : [];
+    const gymWorkoutLogs = Array.isArray(parsed.gymWorkoutLogs)
+      ? parsed.gymWorkoutLogs
+      : [];
+    const preferredWeightUnit: WeightUnit =
+      parsed.preferredWeightUnit === 'lb' ? 'lb' : 'kg';
 
     return {
       completedSessions,
       measurements,
+      gymWorkoutLogs,
+      preferredWeightUnit,
     };
   } catch {
     return createDefaultAppData();
@@ -266,6 +307,13 @@ export function parseAndValidateImportedJson(rawJsonText: string): PersistedAppD
       totalSetsCompleted: Number(s.totalSetsCompleted || 0),
       totalRepsCompleted: Number(s.totalRepsCompleted || 0),
       durationSeconds: Number(s.durationSeconds || 0),
+      mode: s.mode === 'gym' ? 'gym' : s.mode === 'home' ? 'home' : undefined,
+      cardioMinutes:
+        typeof s.cardioMinutes === 'number' ? s.cardioMinutes : undefined,
+      totalVolume:
+        typeof s.totalVolume === 'number' ? s.totalVolume : undefined,
+      weightUnit:
+        s.weightUnit === 'lb' ? 'lb' : s.weightUnit === 'kg' ? 'kg' : undefined,
     })),
     measurements: parsed.measurements.map((m, idx) => ({
       id: String(m.id || `imported-m-${idx}`),
@@ -275,8 +323,208 @@ export function parseAndValidateImportedJson(rawJsonText: string): PersistedAppD
       chestBackCm: Number(m.chestBackCm || 0),
       armCm: Number(m.armCm || 0),
     })),
+    gymWorkoutLogs: Array.isArray(parsed.gymWorkoutLogs)
+      ? parsed.gymWorkoutLogs.map((g, idx) => ({
+          id: String(g.id || `imported-g-${idx}`),
+          dateIso: String(g.dateIso || new Date().toISOString().split('T')[0]),
+          timestamp: String(g.timestamp || new Date().toISOString()),
+          sessionId: (g.sessionId || 'gym_push') as GymSessionId,
+          sessionTitle: String(g.sessionTitle || 'Sesión Gym'),
+          weightUnit: g.weightUnit === 'lb' ? 'lb' : 'kg',
+          exercises: Array.isArray(g.exercises)
+            ? g.exercises.map((ex) => ({
+                exerciseId: ex.exerciseId as GymExerciseId,
+                sets: Array.isArray(ex.sets)
+                  ? ex.sets.map((st, sIdx) => ({
+                      setNumber: Number(st.setNumber || sIdx + 1),
+                      weight: Number(st.weight || 0),
+                      reps: Number(st.reps || 0),
+                      completed: Boolean(st.completed),
+                    }))
+                  : [],
+              }))
+            : [],
+          cardioCompleted: Boolean(g.cardioCompleted),
+          cardioMinutes: Number(g.cardioMinutes || 0),
+          cardioNotes: g.cardioNotes ? String(g.cardioNotes) : undefined,
+          durationSeconds: Number(g.durationSeconds || 0),
+        }))
+      : [],
+    preferredWeightUnit: parsed.preferredWeightUnit === 'lb' ? 'lb' : 'kg',
   };
 
   savePersistedAppData(sanitizedData);
   return sanitizedData;
+}
+
+// Updates the user's preferred weight unit ('kg' | 'lb')
+export function updatePreferredWeightUnit(
+  currentData: PersistedAppData,
+  unit: WeightUnit
+): PersistedAppData {
+  const updatedData: PersistedAppData = {
+    ...currentData,
+    preferredWeightUnit: unit,
+  };
+  savePersistedAppData(updatedData);
+  return updatedData;
+}
+
+// Records a completed Gym session into both gymWorkoutLogs (full sets/weights) and completedSessions (unified history/streak)
+export function recordCompletedGymSession(
+  currentData: PersistedAppData,
+  payload: Omit<GymWorkoutLogRecord, 'id' | 'dateIso' | 'timestamp'> & {
+    sessionShortLabel: string;
+  }
+): PersistedAppData {
+  const now = new Date();
+  const dateIso = now.toISOString().split('T')[0];
+  const timestamp = now.toISOString();
+
+  let totalSetsCompleted = 0;
+  let totalRepsCompleted = 0;
+  let totalVolume = 0;
+
+  for (const ex of payload.exercises) {
+    for (const set of ex.sets) {
+      if (set.completed) {
+        totalSetsCompleted += 1;
+        totalRepsCompleted += set.reps;
+        totalVolume += set.weight * set.reps;
+      }
+    }
+  }
+
+  const gymLogRecord: GymWorkoutLogRecord = {
+    id: `gym-${now.getTime()}`,
+    dateIso,
+    timestamp,
+    sessionId: payload.sessionId,
+    sessionTitle: payload.sessionTitle,
+    weightUnit: payload.weightUnit,
+    exercises: payload.exercises,
+    cardioCompleted: payload.cardioCompleted,
+    cardioMinutes: payload.cardioMinutes,
+    cardioNotes: payload.cardioNotes,
+    durationSeconds: payload.durationSeconds,
+  };
+
+  const summarySession: CompletedSessionRecord = {
+    id: `session-gym-${now.getTime()}`,
+    dateIso,
+    timestamp,
+    dayId: payload.sessionId,
+    dayName: `Gym · ${payload.sessionShortLabel}`,
+    focusTitle: payload.sessionTitle,
+    totalSetsCompleted,
+    totalRepsCompleted,
+    durationSeconds: payload.durationSeconds,
+    mode: 'gym',
+    cardioMinutes: payload.cardioCompleted ? payload.cardioMinutes : 0,
+    totalVolume: Math.round(totalVolume),
+    weightUnit: payload.weightUnit,
+  };
+
+  const existingGymLogs = currentData.gymWorkoutLogs ?? [];
+  const updatedData: PersistedAppData = {
+    ...currentData,
+    completedSessions: [summarySession, ...currentData.completedSessions],
+    gymWorkoutLogs: [gymLogRecord, ...existingGymLogs],
+  };
+
+  savePersistedAppData(updatedData);
+  return updatedData;
+}
+
+// Returns the most recent logged sets for a given Gym exercise
+export function getLastGymExerciseLog(
+  gymLogs: GymWorkoutLogRecord[],
+  exerciseId: GymExerciseId
+): {
+  dateIso: string;
+  weightUnit: WeightUnit;
+  exerciseLog: GymExerciseLog;
+  bestSetWeight: number;
+  bestSetReps: number;
+} | null {
+  for (const log of gymLogs) {
+    const found = log.exercises.find(
+      (ex) =>
+        ex.exerciseId === exerciseId &&
+        ex.sets.some((st) => st.completed && st.weight > 0)
+    );
+    if (found) {
+      let bestSetWeight = 0;
+      let bestSetReps = 0;
+      for (const st of found.sets) {
+        if (st.completed && st.weight >= bestSetWeight) {
+          if (st.weight > bestSetWeight || st.reps > bestSetReps) {
+            bestSetWeight = st.weight;
+            bestSetReps = st.reps;
+          }
+        }
+      }
+      return {
+        dateIso: log.dateIso,
+        weightUnit: log.weightUnit,
+        exerciseLog: found,
+        bestSetWeight,
+        bestSetReps,
+      };
+    }
+  }
+  return null;
+}
+
+// Returns the all-time Personal Record (max weight lifted) for a given Gym exercise
+export function getGymExercisePersonalRecord(
+  gymLogs: GymWorkoutLogRecord[],
+  exerciseId: GymExerciseId
+): {
+  weight: number;
+  reps: number;
+  weightUnit: WeightUnit;
+  dateIso: string;
+} | null {
+  let best: {
+    weight: number;
+    reps: number;
+    weightUnit: WeightUnit;
+    dateIso: string;
+  } | null = null;
+
+  for (const log of gymLogs) {
+    const found = log.exercises.find((ex) => ex.exerciseId === exerciseId);
+    if (!found) continue;
+    for (const st of found.sets) {
+      if (!st.completed || st.weight <= 0) continue;
+      if (
+        !best ||
+        st.weight > best.weight ||
+        (st.weight === best.weight && st.reps > best.reps)
+      ) {
+        best = {
+          weight: st.weight,
+          reps: st.reps,
+          weightUnit: log.weightUnit,
+          dateIso: log.dateIso,
+        };
+      }
+    }
+  }
+
+  return best;
+}
+
+// Suggests the next Gym session in rotation (1 -> 2 -> 3 -> 1) based on the most recent gym workout
+export function getSuggestedNextGymSessionId(
+  gymLogs: GymWorkoutLogRecord[]
+): GymSessionId {
+  if (gymLogs.length === 0) {
+    return 'gym_push';
+  }
+  const lastId = gymLogs[0].sessionId;
+  if (lastId === 'gym_push') return 'gym_pull';
+  if (lastId === 'gym_pull') return 'gym_vtaper_full';
+  return 'gym_push';
 }
