@@ -408,7 +408,7 @@ function renderHerScene(
     case 'W7':
       return {
         svg: renderPosturePull(c, color, 'row'),
-        caption: 'Remo Apoyado al Pecho — Junta omóplatos 1-2s contra la joroba',
+        caption: 'Remo Apoyado al Pecho — Junta omóplatos 1-2s atrás',
       };
     case 'W8':
       return {
@@ -418,12 +418,12 @@ function renderHerScene(
     case 'W9':
       return {
         svg: renderPosturePull(c, color, 'reversefly'),
-        caption: 'Reverse Pec Deck — Abre brazos fortaleciendo postura erguida',
+        caption: 'Reverse Pec Deck — Abre brazos fortaleciendo espalda alta',
       };
     case 'W10':
       return {
         svg: renderCoreSafe(c, color, 'pallof'),
-        caption: 'Press Pallof — Resiste el giro para estabilizar escoliosis',
+        caption: 'Press Pallof — Resiste el giro activando cintura y core',
       };
     case 'W11':
       return {

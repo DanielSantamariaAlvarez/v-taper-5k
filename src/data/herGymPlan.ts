@@ -1,13 +1,13 @@
 import { HerSessionId, HerSessionTemplate } from '../types/workout';
 
 const SHARED_HER_CARDIO_GUIDANCE: string[] = [
-  'Elíptica (opción favorita): mantén la espalda erguida y usa activamente las barras móviles con los brazos para abrir el pecho y reforzar la postura (no te encorves apoyando peso en las barras fijas).',
-  'Guíate por pulsaciones en Zona 2 (125-145 bpm): ritmo continuo y fluido donde puedas decir una frase corta sin ahogarte. Quema grasa sin fatigar tus glúteos para la siguiente sesión.',
-  'Si prefieres bicicleta estática: ajusta el sillín cómodo con la espalda recta y pedaleo fluido durante 20 a 30 minutos.',
-  'Hacer el cardio AL FINAL (después de las pesas) te da más fuerza para levantar peso en glúteo y acelera la quema de grasa rumbo a febrero.',
+  'Elíptica: mantén la espalda derecha y mueve los brazos activamente en las barras móviles sin apoyarte encorvada.',
+  'Zona 2 en smartwatch (125-145 bpm): ritmo fluido donde puedas decir una frase corta sin ahogarte.',
+  'Si prefieres bicicleta estática: sillín cómodo, espalda derecha y pedaleo continuo durante 20 a 30 minutos.',
+  'Hacer el cardio al final te deja toda la fuerza para el trabajo de glúteos y potencia la quema de grasa.',
 ];
 
-// 3 flexible Gym sessions tailored for Glutes, Flat/Toned Abs, Posture (Scoliosis / Anti-Hunch) & Fat Loss
+// 3 flexible Gym sessions: Glutes, Abs, Back & Cardio
 export const HER_GYM_SESSIONS: HerSessionTemplate[] = [
   {
     id: 'her_glute_abs',
@@ -15,7 +15,7 @@ export const HER_GYM_SESSIONS: HerSessionTemplate[] = [
     shortLabel: 'Sesión 1',
     title: 'Glúteo Intenso + Abdomen',
     subtitle:
-      'Enfoque principal en volumen y firmeza de glúteos + core seguro para escoliosis',
+      'Enfoque principal en volumen y firmeza de glúteos + trabajo de abdomen',
     estimatedWeightsMinutes: '50 min',
     cardioFinisherLabel: '20-30 min Elíptica / Bici',
     cardioTitle: 'Elíptica o Bicicleta Finisher (20-30 min)',
@@ -48,9 +48,9 @@ export const HER_GYM_SESSIONS: HerSessionTemplate[] = [
     id: 'her_posture_core',
     sessionNumber: 2,
     shortLabel: 'Sesión 2',
-    title: 'Postura (Anti-Joroba) + Core + Glúteo Medio',
+    title: 'Espalda Alta + Core + Glúteo Medio',
     subtitle:
-      'Espalda estilizada y hombros atrás para las fotos de la boda + cintura firme y bombeo de glúteo',
+      'Espalda estilizada, hombros alineados, cintura firme y bombeo de glúteo',
     estimatedWeightsMinutes: '45 min',
     cardioFinisherLabel: '20-30 min Elíptica / Bici',
     cardioTitle: 'Elíptica o Bicicleta Finisher (20-30 min)',
@@ -73,9 +73,9 @@ export const HER_GYM_SESSIONS: HerSessionTemplate[] = [
     id: 'her_glute_full',
     sessionNumber: 3,
     shortLabel: 'Sesión 3',
-    title: 'Glúteo + Femoral + Postura & Abdomen',
+    title: 'Glúteo + Femoral + Espalda & Abdomen',
     subtitle:
-      'Segunda frecuencia fuerte de glúteo y parte trasera de pierna + refuerzo de postura y abdomen bajo',
+      'Segunda frecuencia fuerte de glúteo y parte trasera de pierna + refuerzo de espalda alta y abdomen bajo',
     estimatedWeightsMinutes: '55 min',
     cardioFinisherLabel: '20-30 min Elíptica / Bici',
     cardioTitle: 'Elíptica o Bicicleta Finisher (20-30 min)',

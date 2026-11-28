@@ -64,13 +64,13 @@ function getNavigationItems(trainingMode: TrainingMode): Array<{
     return [
       {
         id: 'dashboard',
-        label: 'Sesiones Ella (3)',
+        label: 'Sesiones (3)',
         shortLabel: 'Sesiones',
         icon: <LayoutDashboard className="w-4 h-4" />,
       },
       {
         id: 'catalog',
-        label: 'Catálogo Ella (14)',
+        label: 'Catálogo (14)',
         shortLabel: 'Catálogo',
         icon: <BookOpen className="w-4 h-4" />,
       },
@@ -159,12 +159,12 @@ export function renderTopDesktopNavbar(
                 }`}
               >
                 <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
-                {isHer ? 'Postura · Escoliosis' : 'Menisco Cero'}
+                {isHer ? '3 Días · Gym' : 'Menisco Cero'}
               </span>
             </div>
             <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 truncate">
               {isHer
-                ? 'Glúteos, Abdomen y Espalda Erguida · 3 Sesiones + Elíptica'
+                ? 'Glúteos, Abdomen y Espalda · 3 Sesiones + Elíptica'
                 : isGym
                   ? 'Guía de Máquinas y Alternativas · 3 Sesiones + 20 min Bicicleta'
                   : 'Hipertrofia Metabólica en Casa · Ritmo 1s / 3s / 20s'}
@@ -212,7 +212,7 @@ export function renderTopDesktopNavbar(
             }`}
           >
             <Heart className="w-3.5 h-3.5 shrink-0" />
-            <span>Ella</span>
+            <span>Mi amur</span>
           </button>
         </div>
       </div>

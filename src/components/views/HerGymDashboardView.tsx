@@ -79,13 +79,13 @@ export function HerGymDashboardView({
             </h2>
             <p className="text-xs text-slate-400">
               3 sesiones flexibles enfocadas en glúteos, abdomen firme y espalda
-              erguida. Si una máquina está ocupada, cambia a mancuernas o polea
+              definida. Si una máquina está ocupada, cambia a mancuernas o polea
               en un toque.
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-pink-300 shrink-0">
-            <ShieldCheck className="w-4 h-4 text-pink-400" />
-            Escoliosis · +20-30 min Elíptica
+            <Activity className="w-4 h-4 text-pink-400" />
+            45-55 min + 20-30 min Elíptica
           </span>
         </div>
 
@@ -349,8 +349,7 @@ export function HerGymDashboardView({
                       <p className="text-xs text-emerald-200/90 bg-emerald-950/30 border border-emerald-500/20 rounded-lg px-3 py-2 flex items-start gap-2">
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                         <span>
-                          <strong>Escoliosis y Postura:</strong>{' '}
-                          {displaySpineNote}
+                          <strong>Tip de espalda:</strong> {displaySpineNote}
                         </span>
                       </p>
                     </div>

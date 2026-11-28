@@ -71,7 +71,7 @@ export function HerGymCatalogView({
       <section className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg sm:text-xl font-black text-slate-100">
-            Catálogo Glúteo, Abdomen y Postura (14) + Alternativas
+            Catálogo Glúteo, Abdomen y Espalda (14) + Alternativas
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
             Guía paso a paso en máquinas y 2 alternativas con mancuernas, polea
@@ -282,7 +282,7 @@ export function HerGymCatalogView({
               <div className="bg-emerald-950/25 border border-emerald-500/30 rounded-xl p-4 flex flex-col gap-1">
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 inline-flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  Escoliosis y Postura
+                  Tip de Espalda
                 </span>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   {displaySpineNote}
