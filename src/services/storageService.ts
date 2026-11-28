@@ -15,14 +15,17 @@ import {
 const STORAGE_KEY = 'vtaper_5k_numerical_data_v1';
 const TRAINING_MODE_KEY = 'vtaper_5k_training_mode_v1';
 
-// Loads persisted UI training mode ('home' | 'gym')
+// Loads persisted UI training mode ('home' | 'gym' | 'her_gym')
 export function loadTrainingMode(): TrainingMode {
   if (typeof window === 'undefined') {
     return 'home';
   }
   try {
     const saved = window.localStorage.getItem(TRAINING_MODE_KEY);
-    return saved === 'gym' ? 'gym' : 'home';
+    if (saved === 'gym' || saved === 'her_gym') {
+      return saved;
+    }
+    return 'home';
   } catch {
     return 'home';
   }

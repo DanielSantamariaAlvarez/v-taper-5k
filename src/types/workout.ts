@@ -85,7 +85,93 @@ export interface DayRoutine {
   recoveryTips?: string[];
 }
 
-export type TrainingMode = 'home' | 'gym';
+export type TrainingMode = 'home' | 'gym' | 'her_gym';
+
+export type HerMuscleGroupId =
+  | 'glutes_max'
+  | 'glutes_med'
+  | 'hamstrings'
+  | 'quads'
+  | 'abs_rectus'
+  | 'obliques'
+  | 'lats'
+  | 'rhomboids'
+  | 'traps_middle'
+  | 'delt_posterior'
+  | 'erector_spinae'
+  | 'biceps';
+
+export type HerExerciseId =
+  | 'W1'
+  | 'W2'
+  | 'W3'
+  | 'W4'
+  | 'W5'
+  | 'W6'
+  | 'W7'
+  | 'W8'
+  | 'W9'
+  | 'W10'
+  | 'W11'
+  | 'W12'
+  | 'W13'
+  | 'W14';
+
+export type HerEquipmentCategory = 'machine' | 'cable' | 'dumbbell' | 'bodyweight';
+
+export type HerSessionId =
+  | 'her_glute_abs'
+  | 'her_posture_core'
+  | 'her_glute_full';
+
+export interface HerExerciseAlternative {
+  id: string;
+  name: string;
+  equipmentLabel: string;
+  whyItWorks: string;
+  executionSteps: string[];
+  spineSafetyNote: string;
+}
+
+export interface HerExerciseDefinition {
+  id: HerExerciseId;
+  code: string;
+  name: string;
+  subtitle: string;
+  equipmentLabel: string;
+  equipmentCategory: HerEquipmentCategory;
+  suggestedRepRange: string;
+  recommendedRestSeconds: number;
+  description: string;
+  executionSteps: string[];
+  spineSafetyNote: string;
+  progressionTip: string;
+  primaryMuscles: HerMuscleGroupId[];
+  secondaryMuscles: HerMuscleGroupId[];
+  primaryMusclesLabel: string;
+  secondaryMusclesLabel: string;
+  alternatives: HerExerciseAlternative[];
+}
+
+export interface HerPrescriptionItem {
+  exerciseId: HerExerciseId;
+  sets: number;
+  targetRepsLabel: string;
+  restSeconds: number;
+}
+
+export interface HerSessionTemplate {
+  id: HerSessionId;
+  sessionNumber: number;
+  shortLabel: string;
+  title: string;
+  subtitle: string;
+  estimatedWeightsMinutes: string;
+  cardioFinisherLabel: string;
+  cardioTitle: string;
+  cardioGuidance: string[];
+  exercises: HerPrescriptionItem[];
+}
 
 export type WeightUnit = 'kg' | 'lb';
 
