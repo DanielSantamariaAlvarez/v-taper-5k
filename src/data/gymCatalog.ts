@@ -697,6 +697,316 @@ export const GYM_EXERCISES_CATALOG: GymExerciseDefinition[] = [
       },
     ],
   },
+  // ================= MORNING CARDIO + LIGHT CORE / POSTURE (M1..M6) =================
+  {
+    id: 'M1',
+    code: 'M1',
+    name: 'Movilidad de Hombros y Torso',
+    subtitle: 'Previo a la Bici · 3 Minutos',
+    equipmentLabel: 'Sin Equipo (Peso Corporal)',
+    equipmentCategory: 'morning',
+    suggestedRepRange: '30 seg c/mov.',
+    recommendedRestSeconds: 15,
+    description:
+      'Lubrica hombros y espalda alta recién levantado antes de subirte a la bicicleta, sin generar fatiga.',
+    executionSteps: [
+      'Haz círculos amplios y lentos con ambos brazos hacia atrás durante 30 segundos.',
+      'Sentado o de pie, gira suavemente el torso a izquierda y derecha abriendo el pecho (30 segundos).',
+      'Antes de subir el ritmo en la bici, pedalea 2 minutos muy suave para entrar en calor.',
+    ],
+    meniscusSafetyNote:
+      'Hazlo sentado o de pie sin giros bruscos de rodilla.',
+    progressionTip:
+      'Prioriza amplitud cómoda y respiración profunda, nunca velocidad.',
+    primaryMuscles: ['delt_anterior', 'delt_posterior'],
+    secondaryMuscles: ['traps_middle', 'chest_major'],
+    primaryMusclesLabel: 'Hombros y Espalda Alta',
+    secondaryMusclesLabel: 'Pecho, Trapecio Medio',
+    alternatives: [
+      {
+        id: 'M1-alt1',
+        name: 'Apertura Dinámica de Pecho',
+        equipmentLabel: 'Sin Equipo',
+        whyItWorks:
+          'Despierta el torso y abre el pecho tras dormir.',
+        executionSteps: [
+          'Abre y cierra ambos brazos al frente a la altura del pecho de forma fluida durante 30-40 segundos.',
+          'Junta suavemente los omóplatos al abrir sin encoger los hombros.',
+        ],
+        meniscusSafetyNote:
+          'Puede hacerse sentado en un banco o en la misma bici antes de empezar.',
+      },
+      {
+        id: 'M1-alt2',
+        name: 'Estiramiento Suave de Espalda Alta',
+        equipmentLabel: 'Sin Equipo',
+        whyItWorks:
+          'Relaja rigidez matutina entre los omóplatos.',
+        executionSteps: [
+          'Entrelaza las manos al frente y empuja las palmas hacia adelante redondeando suavemente la espalda alta 20-30 segundos.',
+          'Luego lleva las manos atrás y abre el pecho otros 20 segundos.',
+        ],
+        meniscusSafetyNote:
+          'Cero carga en piernas.',
+      },
+    ],
+  },
+  {
+    id: 'M2',
+    code: 'M2',
+    name: 'Vacío Abdominal (Stomach Vacuum)',
+    subtitle: 'Cintura Firme · Cero Fatiga para la Noche',
+    equipmentLabel: 'Sin Equipo (Sentado o de Pie)',
+    equipmentCategory: 'morning',
+    suggestedRepRange: '15-20 seg',
+    recommendedRestSeconds: 30,
+    description:
+      'Activa el transverso abdominal (la faja interna que afina la cintura) sin cansarte en absoluto para las pesas de la noche.',
+    executionSteps: [
+      'Sentado en un banco o de pie con manos en la cadera, inhala profundo por la nariz.',
+      'Exhala todo el aire por la boca y mete el ombligo hacia adentro y ligeramente arriba (como pegándolo a la espalda).',
+      'Sostén la contracción 15 a 20 segundos respirando cortito si hace falta y relaja despacio.',
+    ],
+    meniscusSafetyNote:
+      'Se puede hacer 100% sentado justo al bajarte de la bicicleta.',
+    progressionTip:
+      'Sube gradualmente de 15 a 30 segundos por serie.',
+    primaryMuscles: ['abs_rectus'],
+    secondaryMuscles: ['obliques'],
+    primaryMusclesLabel: 'Abdomen Profundo (Transverso)',
+    secondaryMusclesLabel: 'Oblicuos',
+    alternatives: [
+      {
+        id: 'M2-alt1',
+        name: 'Dead Bug Suave en Colchoneta',
+        equipmentLabel: 'Colchoneta',
+        whyItWorks:
+          'Activa el abdomen profundo con baja fatiga si prefieres movimiento.',
+        executionSteps: [
+          'Acostado boca arriba con lumbar pegada al suelo y rodillas a 90°, extiende lentamente brazo y pierna contrarios.',
+          'Haz 8-10 repeticiones suaves por lado exhalando al bajar.',
+        ],
+        meniscusSafetyNote:
+          'Cero impacto y espalda apoyada.',
+      },
+      {
+        id: 'M2-alt2',
+        name: 'Plancha Corta Activadora (25-30s)',
+        equipmentLabel: 'Colchoneta',
+        whyItWorks:
+          'Activa toda la faja abdominal en menos de 2 minutos.',
+        executionSteps: [
+          'Apoya antebrazos bajo los hombros, alinea el cuerpo y sostén 25-30 segundos sin llegar al agotamiento.',
+        ],
+        meniscusSafetyNote:
+          'Aprieta glúteos y abdomen manteniendo piernas extendidas sin doblar rodillas.',
+      },
+    ],
+  },
+  {
+    id: 'M3',
+    code: 'M3',
+    name: 'Plancha Frontal Controlada',
+    subtitle: 'Core Estable · Sin Cansar Brazos',
+    equipmentLabel: 'Colchoneta',
+    equipmentCategory: 'morning',
+    suggestedRepRange: '35-45 seg',
+    recommendedRestSeconds: 45,
+    description:
+      'Fortalece el abdomen completo y estabiliza el tronco en los días sin pesas nocturnas.',
+    executionSteps: [
+      'Apoya los antebrazos en la colchoneta con los codos justo debajo de los hombros.',
+      'Alinea cabeza, espalda y talones apretando abdomen y glúteos.',
+      'Mantén respiración fluida durante 35-45 segundos y detente si la cadera empieza a bajar.',
+    ],
+    meniscusSafetyNote:
+      'Mantén las piernas firmes sin sobrecargar las rodillas; también puedes hacerla inclinada en un banco.',
+    progressionTip:
+      'Cuando aguantes 45 segundos cómodos, sube a 60 segundos.',
+    primaryMuscles: ['abs_rectus', 'obliques'],
+    secondaryMuscles: ['serratus'],
+    primaryMusclesLabel: 'Recto Abdominal, Oblicuos',
+    secondaryMusclesLabel: 'Serrato',
+    alternatives: [
+      {
+        id: 'M3-alt1',
+        name: 'Dead Bug Controlado',
+        equipmentLabel: 'Colchoneta',
+        whyItWorks:
+          'Mismo estímulo abdominal sin apoyar peso en hombros ni codos.',
+        executionSteps: [
+          'Acostado boca arriba con lumbar pegada, baja lento brazo y pierna contrarios exhalando.',
+          'Alterna 10-12 veces por lado.',
+        ],
+        meniscusSafetyNote:
+          'Espalda apoyada y cero impacto.',
+      },
+      {
+        id: 'M3-alt2',
+        name: 'Plancha Inclinada en Banco',
+        equipmentLabel: 'Banco Plano',
+        whyItWorks:
+          'Versión aún más ligera para mantener frescura muscular.',
+        executionSteps: [
+          'Apoya los antebrazos en el borde de un banco firme y sostén 45 segundos en línea recta.',
+        ],
+        meniscusSafetyNote:
+          'Menor carga sobre piernas y zona lumbar.',
+      },
+    ],
+  },
+  {
+    id: 'M4',
+    code: 'M4',
+    name: 'Press Pallof Ligero en Polea',
+    subtitle: 'Cintura Firme · Anti-Rotación',
+    equipmentLabel: 'Polea Media + Agarre Individual',
+    equipmentCategory: 'morning',
+    suggestedRepRange: '12 reps c/lado',
+    recommendedRestSeconds: 45,
+    description:
+      'Aprovecha la polea del gym para trabajar oblicuos y cintura sin fatigar pecho ni espalda.',
+    executionSteps: [
+      'Pon la polea a la altura del pecho con peso ligero y colócate de lado sujetando el agarre al centro del pecho.',
+      'Estira los brazos hacia el frente resistiendo el tirón lateral durante 2 segundos.',
+      'Regresa al pecho controlado, completa 12 reps y cambia de lado.',
+    ],
+    meniscusSafetyNote:
+      'Puedes hacerlo sentado en un banco junto a la polea para cero carga en piernas.',
+    progressionTip:
+      'Mantén peso moderado; el enfoque es control y estabilidad, no fatiga.',
+    primaryMuscles: ['obliques', 'abs_rectus'],
+    secondaryMuscles: ['serratus'],
+    primaryMusclesLabel: 'Oblicuos, Abdomen Profundo',
+    secondaryMusclesLabel: 'Serrato',
+    alternatives: [
+      {
+        id: 'M4-alt1',
+        name: 'Vacío Abdominal Sentado',
+        equipmentLabel: 'Banco o Sin Equipo',
+        whyItWorks:
+          'Alternativa rápida si las poleas están ocupadas.',
+        executionSteps: [
+          'Exhala todo el aire, mete el ombligo adentro y sostén 20 segundos.',
+        ],
+        meniscusSafetyNote:
+          '100% sentado.',
+      },
+      {
+        id: 'M4-alt2',
+        name: 'Dead Bug Lento',
+        equipmentLabel: 'Colchoneta',
+        whyItWorks:
+          'Core profundo completo en colchoneta.',
+        executionSteps: [
+          'Acostado boca arriba, alterna brazo y pierna contrarios manteniendo la zona lumbar fija.',
+        ],
+        meniscusSafetyNote:
+          'Cero impacto articular.',
+      },
+    ],
+  },
+  {
+    id: 'M5',
+    code: 'M5',
+    name: 'Colgado Pasivo en Barra (Dead Hang)',
+    subtitle: 'Descompresión de Espalda y Agarre',
+    equipmentLabel: 'Barra de Dominadas',
+    equipmentCategory: 'morning',
+    suggestedRepRange: '20-30 seg',
+    recommendedRestSeconds: 45,
+    description:
+      'Descomprime la columna, estira dorsales y hombros y fortalece el agarre en menos de 2 minutos.',
+    executionSteps: [
+      'Toma la barra al ancho de los hombros (subiendo desde un escalón o banco, sin saltar).',
+      'Deja colgar tu peso relajando la espalda baja mientras respiras profundo 20-30 segundos.',
+      'Baja apoyando los pies en el escalón/banco suavemente (nunca te dejes caer de golpe).',
+    ],
+    meniscusSafetyNote:
+      'Usa siempre el escalón para subir y bajar; evita saltar al soltarte.',
+    progressionTip:
+      'Aumenta poco a poco hasta llegar a 45 segundos cómodos.',
+    primaryMuscles: ['lats', 'forearms'],
+    secondaryMuscles: ['traps_middle', 'serratus'],
+    primaryMusclesLabel: 'Dorsales (Estiramiento), Antebrazos',
+    secondaryMusclesLabel: 'Espalda Media, Serrato',
+    alternatives: [
+      {
+        id: 'M5-alt1',
+        name: 'Estiramiento Dorsal en Polea Alta (Sentado)',
+        equipmentLabel: 'Polea Alta',
+        whyItWorks:
+          'Descomprime y estira dorsales sin colgarte del todo si la barra está ocupada.',
+        executionSteps: [
+          'Siéntate en la máquina de jalón con un peso moderado, toma la barra y deja que estire tus brazos y espalda hacia arriba 20-30 segundos.',
+        ],
+        meniscusSafetyNote:
+          '100% sentado.',
+      },
+      {
+        id: 'M5-alt2',
+        name: 'Estiramiento de Pecho y Hombro en Columna',
+        equipmentLabel: 'Marco o Columna de Polea',
+        whyItWorks:
+          'Abre el pecho y relaja hombros al terminar la bici.',
+        executionSteps: [
+          'Apoya el antebrazo en una columna a la altura del hombro y gira suavemente el torso hacia el lado contrario 30 segundos por lado.',
+        ],
+        meniscusSafetyNote:
+          'Postura estable sin flexión de rodilla.',
+      },
+    ],
+  },
+  {
+    id: 'M6',
+    code: 'M6',
+    name: 'Face Pull Muy Ligero + Estiramiento de Pecho',
+    subtitle: 'Postura y Salud de Hombros (Cero Fatiga)',
+    equipmentLabel: 'Polea Alta + Cuerda',
+    equipmentCategory: 'morning',
+    suggestedRepRange: '15 reps + 30s est.',
+    recommendedRestSeconds: 45,
+    description:
+      'Bombeo suave para hombros traseros y apertura de pecho; mejora tu postura y prepara los hombros para las sesiones de pesas.',
+    executionSteps: [
+      'Con un peso muy ligero en la polea alta, tira de la cuerda hacia tu frente separando las manos y apretando atrás 1 segundo (15 reps fluidas).',
+      'Al terminar las 2 series, apoya un antebrazo en la columna de la polea y estira suavemente el pecho 30 segundos por cada lado.',
+    ],
+    meniscusSafetyNote:
+      'Puedes hacer el Face Pull sentado en un banco frente a la polea.',
+    progressionTip:
+      'No busques subir peso aquí: la clave es que sea ligero, fluido y te deje los hombros sueltos.',
+    primaryMuscles: ['delt_posterior', 'rhomboids'],
+    secondaryMuscles: ['traps_middle', 'chest_major'],
+    primaryMusclesLabel: 'Deltoides Posterior, Romboides',
+    secondaryMusclesLabel: 'Trapecio Medio, Pecho (Estiramiento)',
+    alternatives: [
+      {
+        id: 'M6-alt1',
+        name: 'Band Pull-Apart (Banda Elástica)',
+        equipmentLabel: 'Banda Elástica Ligera',
+        whyItWorks:
+          'Mismo trabajo suave de postura si las poleas están ocupadas.',
+        executionSteps: [
+          'Sostén una banda al frente y abre los brazos hacia los lados juntando los omóplatos 15 veces.',
+        ],
+        meniscusSafetyNote:
+          'Se puede hacer sentado en un banco.',
+      },
+      {
+        id: 'M6-alt2',
+        name: 'Estiramiento de Pecho en Columna (Solo Estiramiento)',
+        equipmentLabel: 'Columna o Pared',
+        whyItWorks:
+          'Ideal para los días en que entrenas pesas en la noche y solo quieres soltar el pecho en 2 minutos.',
+        executionSteps: [
+          'Apoya el antebrazo contra una columna a la altura del hombro y gira suavemente el torso 30 segundos por lado.',
+        ],
+        meniscusSafetyNote:
+          'Cero esfuerzo en piernas.',
+      },
+    ],
+  },
 ];
 
 export function getGymExerciseById(

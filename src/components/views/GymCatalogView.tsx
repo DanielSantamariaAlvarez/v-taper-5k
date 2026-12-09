@@ -77,21 +77,22 @@ export function GymCatalogView({
       <section className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg sm:text-xl font-black text-slate-100">
-            Catálogo Técnico de Gimnasio (12) + Alternativas
+            Catálogo Técnico de Gimnasio (18) + Alternativas
           </h2>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Guía paso a paso en máquina/polea y 2 alternativas con mancuernas o
-            poleas por si el equipo está ocupado.
+            Guía paso a paso en máquina/polea, rutina suave de mañana y 2
+            alternativas por ejercicio si el equipo está ocupado.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
           {(
             [
-              { id: 'all', label: 'Todos (12)' },
+              { id: 'all', label: 'Todos (18)' },
               { id: 'machine', label: 'Máquinas' },
               { id: 'cable', label: 'Poleas' },
               { id: 'bench', label: 'Banco / Mancuernas' },
+              { id: 'morning', label: 'Mañana / Bici' },
             ] as Array<{ id: CategoryFilter; label: string }>
           ).map((item) => (
             <button

@@ -79,6 +79,31 @@ const GYM_VARIANT_PHOTOS: Record<string, GymPhotoPair> = {
   G12: buildPhotoPair('Ab_Crunch_Machine', 'Crunch Abdominal en Máquina'),
   'G12-alt1': buildPhotoPair('Cable_Crunch', 'Crunch en Polea Alta'),
   'G12-alt2': buildPhotoPair('Dead_Bug', 'Dead Bug en Colchoneta'),
+
+  // M1..M6 - Morning Bike Mobility, Core & Posture
+  M1: buildPhotoPair('Arm_Circles', 'Movilidad de Hombros'),
+  'M1-alt1': buildPhotoPair('Dynamic_Chest_Stretch', 'Apertura Dinámica de Pecho'),
+  'M1-alt2': buildPhotoPair('Upper_Back_Stretch', 'Estiramiento de Espalda Alta'),
+
+  M2: buildPhotoPair('Stomach_Vacuum', 'Vacío Abdominal (Stomach Vacuum)'),
+  'M2-alt1': buildPhotoPair('Dead_Bug', 'Dead Bug Suave'),
+  'M2-alt2': buildPhotoPair('Plank', 'Plancha Corta'),
+
+  M3: buildPhotoPair('Plank', 'Plancha Frontal Controlada'),
+  'M3-alt1': buildPhotoPair('Dead_Bug', 'Dead Bug Controlado'),
+  'M3-alt2': buildPhotoPair('Plank', 'Plancha Inclinada'),
+
+  M4: buildPhotoPair('Pallof_Press', 'Press Pallof en Polea'),
+  'M4-alt1': buildPhotoPair('Stomach_Vacuum', 'Vacío Abdominal Sentado'),
+  'M4-alt2': buildPhotoPair('Dead_Bug', 'Dead Bug Lento'),
+
+  M5: buildPhotoPair('Pullups', 'Colgado Pasivo en Barra (Dead Hang)'),
+  'M5-alt1': buildPhotoPair('Wide-Grip_Lat_Pulldown', 'Estiramiento Dorsal en Polea'),
+  'M5-alt2': buildPhotoPair('Chest_And_Front_Of_Shoulder_Stretch', 'Estiramiento de Pecho en Columna'),
+
+  M6: buildPhotoPair('Face_Pull', 'Face Pull Ligero en Polea'),
+  'M6-alt1': buildPhotoPair('Band_Pull_Apart', 'Apertura con Banda Elástica'),
+  'M6-alt2': buildPhotoPair('Chest_And_Front_Of_Shoulder_Stretch', 'Estiramiento de Pecho en Columna'),
 };
 
 export function getGymRealPhotos(

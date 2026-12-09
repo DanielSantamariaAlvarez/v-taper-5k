@@ -7,7 +7,13 @@ const SHARED_BIKE_GUIDANCE: string[] = [
   'Referencia de gasto: 8 a 10 kcal/min en Zona 2 es ideal post-pesas para afinar la cintura sin afectar la recuperación muscular.',
 ];
 
-// 3 flexible Menisco Cero Gym sessions (user chooses which session to perform on each of their 3 weekly gym visits)
+const MORNING_BIKE_GUIDANCE: string[] = [
+  'Zona 2 cómoda (125-140 bpm): como vas todos los días en la mañana, mantén un ritmo fluido y sostenible que queme grasa sin cansarte para la noche.',
+  'Sillín alto con pedaleo ágil y resistencia ligera-moderada durante 20 a 30 minutos.',
+  'Haz primero los 3 min de movilidad, luego la bicicleta, y al bajarte el bloque corto de core/postura.',
+];
+
+// 3 flexible Night Weight Sessions + 2 Morning Bike Sessions
 export const GYM_SESSIONS: GymSessionTemplate[] = [
   {
     id: 'gym_push',
@@ -15,6 +21,7 @@ export const GYM_SESSIONS: GymSessionTemplate[] = [
     shortLabel: 'Sesión 1',
     title: 'Empuje + Hombros',
     subtitle: 'Pecho pesado en máquinas, deltoides lateral para anchura y tríceps en polea',
+    sessionKind: 'weights',
     estimatedWeightsMinutes: '40 min',
     cardioFinisherMinutes: 20,
     cardioTitle: 'Bicicleta Estática Finisher (20 min)',
@@ -174,7 +181,109 @@ export const GYM_SESSIONS: GymSessionTemplate[] = [
       },
     ],
   },
+  {
+    id: 'gym_morning_light',
+    sessionNumber: 4,
+    shortLabel: 'Mañana · Día de Pesas',
+    title: 'Bici Mañana + Activación Suave',
+    subtitle:
+      'Para los días que entrenas pesas en la noche: movilidad corta, 20-30 min bici y cintura sin fatiga',
+    sessionKind: 'morning',
+    estimatedWeightsMinutes: '5 min extra',
+    cardioFinisherMinutes: 25,
+    cardioTitle: 'Bicicleta Estática en Mañana (20-30 min)',
+    cardioGuidance: MORNING_BIKE_GUIDANCE,
+    exercises: [
+      {
+        exerciseId: 'M1',
+        sets: 2,
+        targetRepsLabel: '30s c/mov.',
+        defaultReps: 30,
+        restSeconds: 15,
+        timingLabel: 'Antes de la bici',
+      },
+      {
+        exerciseId: 'M2',
+        sets: 3,
+        targetRepsLabel: '15-20s',
+        defaultReps: 20,
+        restSeconds: 30,
+        timingLabel: 'Después de la bici',
+      },
+      {
+        exerciseId: 'M6',
+        sets: 1,
+        targetRepsLabel: '30s est. c/lado',
+        defaultReps: 30,
+        restSeconds: 20,
+        timingLabel: 'Después de la bici',
+      },
+    ],
+  },
+  {
+    id: 'gym_morning_full',
+    sessionNumber: 5,
+    shortLabel: 'Mañana · Día Libre',
+    title: 'Bici Mañana + Core & Postura',
+    subtitle:
+      'Para los días que NO haces pesas en la noche: 20-30 min bici + 10 min de abdomen, postura y descompresión',
+    sessionKind: 'morning',
+    estimatedWeightsMinutes: '10 min extra',
+    cardioFinisherMinutes: 25,
+    cardioTitle: 'Bicicleta Estática en Mañana (20-30 min)',
+    cardioGuidance: MORNING_BIKE_GUIDANCE,
+    exercises: [
+      {
+        exerciseId: 'M1',
+        sets: 2,
+        targetRepsLabel: '30s c/mov.',
+        defaultReps: 30,
+        restSeconds: 15,
+        timingLabel: 'Antes de la bici',
+      },
+      {
+        exerciseId: 'M3',
+        sets: 2,
+        targetRepsLabel: '35-45s',
+        defaultReps: 40,
+        restSeconds: 45,
+        timingLabel: 'Después de la bici',
+      },
+      {
+        exerciseId: 'M4',
+        sets: 2,
+        targetRepsLabel: '12 c/lado',
+        defaultReps: 12,
+        restSeconds: 45,
+        timingLabel: 'Después de la bici',
+      },
+      {
+        exerciseId: 'M5',
+        sets: 2,
+        targetRepsLabel: '20-30s',
+        defaultReps: 25,
+        restSeconds: 45,
+        timingLabel: 'Después de la bici',
+      },
+      {
+        exerciseId: 'M6',
+        sets: 2,
+        targetRepsLabel: '15 + 30s est.',
+        defaultReps: 15,
+        restSeconds: 45,
+        timingLabel: 'Después de la bici',
+      },
+    ],
+  },
 ];
+
+export const GYM_WEIGHT_SESSIONS = GYM_SESSIONS.filter(
+  (s) => s.sessionKind !== 'morning'
+);
+
+export const GYM_MORNING_SESSIONS = GYM_SESSIONS.filter(
+  (s) => s.sessionKind === 'morning'
+);
 
 export function getGymSessionById(sessionId: GymSessionId): GymSessionTemplate {
   const found = GYM_SESSIONS.find((s) => s.id === sessionId);

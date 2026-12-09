@@ -7,13 +7,15 @@ import {
   Dumbbell,
   Repeat,
   ShieldCheck,
+  Sun,
   TrendingUp,
 } from 'lucide-react';
 import { GymExerciseId, GymSessionId } from '../../types/workout';
 import {
   calculateGymSessionTotalSets,
   getGymSessionById,
-  GYM_SESSIONS,
+  GYM_MORNING_SESSIONS,
+  GYM_WEIGHT_SESSIONS,
 } from '../../data/gymPlan';
 import { getGymExerciseById } from '../../data/gymCatalog';
 import {
@@ -95,7 +97,7 @@ export function GymDashboardView({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
-          {GYM_SESSIONS.map((session) => {
+          {GYM_WEIGHT_SESSIONS.map((session) => {
             const isSelected = session.id === selectedSessionId;
             const totalSets = calculateGymSessionTotalSets(session);
 
@@ -141,6 +143,56 @@ export function GymDashboardView({
               </button>
             );
           })}
+        </div>
+
+        {/* Morning Bike + Light Routine Selector */}
+        <div className="flex flex-col gap-2.5 pt-1">
+          <div className="flex items-center gap-2">
+            <Sun className="w-4 h-4 text-amber-400" />
+            <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-300">
+              Rutina de Mañana (Solo Bici + Suave)
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+            {GYM_MORNING_SESSIONS.map((session) => {
+              const isSelected = session.id === selectedSessionId;
+              return (
+                <button
+                  key={session.id}
+                  type="button"
+                  onClick={() => onSelectSessionId(session.id)}
+                  className={`text-left rounded-2xl p-4 border transition-all flex flex-col justify-between gap-2.5 ${
+                    isSelected
+                      ? 'bg-amber-500/10 border-amber-400/70 shadow-lg shadow-amber-950/30'
+                      : 'bg-slate-900/90 border-slate-800 hover:border-slate-700'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider font-mono ${
+                        isSelected
+                          ? 'bg-amber-400 text-slate-950'
+                          : 'bg-slate-800 text-amber-300'
+                      }`}
+                    >
+                      {session.shortLabel}
+                    </span>
+                    <span className="text-[11px] font-mono text-slate-400">
+                      20-30 min bici + {session.estimatedWeightsMinutes}
+                    </span>
+                  </div>
+                  <div>
+                    <h4 className="text-sm sm:text-base font-extrabold text-slate-100">
+                      {session.title}
+                    </h4>
+                    <p className="text-xs text-slate-400 mt-0.5 line-clamp-2">
+                      {session.subtitle}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -212,6 +264,17 @@ export function GymDashboardView({
                         <h4 className="text-base sm:text-lg font-extrabold text-slate-100">
                           {displayName}
                         </h4>
+                        {item.timingLabel && (
+                          <span
+                            className={`px-2 py-0.5 rounded-md text-[11px] font-bold border ${
+                              item.timingLabel === 'Antes de la bici'
+                                ? 'bg-amber-500/15 border-amber-500/35 text-amber-300'
+                                : 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                            }`}
+                          >
+                            {item.timingLabel}
+                          </span>
+                        )}
                         {activeAlt && (
                           <span className="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold">
                             Alternativa

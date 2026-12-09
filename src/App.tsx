@@ -47,13 +47,13 @@ function getNavigationItems(trainingMode: TrainingMode): Array<{
     return [
       {
         id: 'dashboard',
-        label: 'Sesiones Gym (3)',
+        label: 'Sesiones Gym',
         shortLabel: 'Sesiones',
         icon: <LayoutDashboard className="w-4 h-4" />,
       },
       {
         id: 'catalog',
-        label: 'Catálogo Gym (12)',
+        label: 'Catálogo Gym (18)',
         shortLabel: 'Catálogo',
         icon: <BookOpen className="w-4 h-4" />,
       },

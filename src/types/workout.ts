@@ -187,11 +187,22 @@ export type GymExerciseId =
   | 'G9'
   | 'G10'
   | 'G11'
-  | 'G12';
+  | 'G12'
+  | 'M1'
+  | 'M2'
+  | 'M3'
+  | 'M4'
+  | 'M5'
+  | 'M6';
 
-export type GymEquipmentCategory = 'machine' | 'cable' | 'bench';
+export type GymEquipmentCategory = 'machine' | 'cable' | 'bench' | 'morning';
 
-export type GymSessionId = 'gym_push' | 'gym_pull' | 'gym_vtaper_full';
+export type GymSessionId =
+  | 'gym_push'
+  | 'gym_pull'
+  | 'gym_vtaper_full'
+  | 'gym_morning_light'
+  | 'gym_morning_full';
 
 export interface GymExerciseAlternative {
   id: string;
@@ -228,6 +239,7 @@ export interface GymPrescriptionItem {
   targetRepsLabel: string;
   defaultReps: number;
   restSeconds: number;
+  timingLabel?: 'Antes de la bici' | 'Después de la bici';
 }
 
 export interface GymSessionTemplate {
@@ -236,6 +248,7 @@ export interface GymSessionTemplate {
   shortLabel: string;
   title: string;
   subtitle: string;
+  sessionKind?: 'weights' | 'morning';
   estimatedWeightsMinutes: string;
   cardioFinisherMinutes: number;
   cardioTitle: string;

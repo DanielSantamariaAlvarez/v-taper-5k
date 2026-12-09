@@ -1009,10 +1009,109 @@ function renderGymScene(
         svg: renderCoreExercise(c, color, 'machine'),
         caption: 'Crunch Abdominal en Máquina — Flexiona la columna exhalando',
       };
+    case 'M1':
+      return {
+        svg: renderLateralRaise(c, color, 'dumbbell'),
+        caption: 'Movilidad de Hombros — Círculos amplios y fluidos sin peso',
+      };
+    case 'M2':
+      return {
+        svg: (
+          <g>
+            <line x1="55" y1="190" x2="345" y2="190" stroke="#334155" strokeWidth="2" />
+            <rect x="148" y="176" width="104" height="10" rx="4" fill="#1e293b" stroke="#475569" />
+            <circle cx="200" cy="70" r="15" fill="#0f172a" stroke="#64748b" strokeWidth="2" />
+            <path
+              d={`M 162 96 L 238 96 L ${226 - c * 10} 142 L 228 176 L 172 176 L ${174 + c * 10} 142 Z`}
+              fill="#1e293b"
+              stroke="#475569"
+              strokeWidth="2"
+            />
+            <rect
+              x={186 + c * 4}
+              y="124"
+              width={28 - c * 8}
+              height="38"
+              rx="6"
+              fill={color}
+              opacity={0.35 + c * 0.6}
+            />
+            <path
+              d={`M ${156 + c * 10} 142 L ${172 + c * 10} 142 M ${244 - c * 10} 142 L ${228 - c * 10} 142`}
+              stroke="#fbbf24"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+          </g>
+        ),
+        caption: 'Vacío Abdominal — Exhala todo el aire y mete el ombligo adentro',
+      };
+    case 'M3':
+      return {
+        svg: (
+          <g>
+            <rect x="45" y="180" width="310" height="8" rx="4" fill="#1e293b" stroke="#334155" />
+            <line x1="126" y1={134 - c * 3} x2="298" y2="174" stroke="#334155" strokeWidth="18" strokeLinecap="round" />
+            <line x1="162" y1={144 - c * 3} x2="226" y2={158 - c * 3} stroke={color} strokeWidth="12" strokeLinecap="round" opacity={0.55 + c * 0.4} />
+            <circle cx="102" cy={126 - c * 3} r="13" fill="#0f172a" stroke="#64748b" strokeWidth="2" />
+            <path d={`M 126 ${136 - c * 3} L 126 176 L 158 176`} fill="none" stroke={color} strokeWidth="8.5" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        ),
+        caption: 'Plancha Frontal — Línea recta, abdomen y glúteos firmes',
+      };
+    case 'M4':
+      return {
+        svg: (
+          <g>
+            <line x1="45" y1="190" x2="355" y2="190" stroke="#334155" strokeWidth="2" />
+            <rect x="64" y="48" width="22" height="142" rx="4" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+            <line x1="86" y1="108" x2={188 + c * 52} y2="108" stroke="#94a3b8" strokeWidth="2.5" strokeDasharray="3 2" />
+            <circle cx="164" cy="64" r="13" fill="#0f172a" stroke="#64748b" strokeWidth="2" />
+            <line x1="164" y1="84" x2="164" y2="142" stroke="#334155" strokeWidth="22" strokeLinecap="round" />
+            <rect x="154" y="106" width="20" height="30" rx="5" fill={color} opacity={0.4 + c * 0.55} />
+            <line x1="156" y1="144" x2="150" y2="186" stroke="#475569" strokeWidth="10" strokeLinecap="round" />
+            <line x1="172" y1="144" x2="178" y2="186" stroke="#475569" strokeWidth="10" strokeLinecap="round" />
+            <line x1="166" y1="108" x2={188 + c * 52} y2="108" stroke={color} strokeWidth="8.5" strokeLinecap="round" />
+            <circle cx={188 + c * 52} cy="108" r="6" fill="#0f172a" stroke="#fbbf24" strokeWidth="2" />
+          </g>
+        ),
+        caption: 'Press Pallof Ligero — Estira al frente resistiendo el giro',
+      };
+    case 'M5':
+      return {
+        svg: (
+          <g>
+            <line x1="90" y1="30" x2="310" y2="30" stroke="#cbd5e1" strokeWidth="6" strokeLinecap="round" />
+            <line x1="110" y1="30" x2="110" y2="190" stroke="#334155" strokeWidth="4" />
+            <line x1="290" y1="30" x2="290" y2="190" stroke="#334155" strokeWidth="4" />
+            <line x1="55" y1="190" x2="345" y2="190" stroke="#334155" strokeWidth="2" />
+            {/* Hanging Arms */}
+            <line x1="168" y1="30" x2="174" y2={88 + c * 6} stroke={color} strokeWidth="8.5" strokeLinecap="round" />
+            <line x1="232" y1="30" x2="226" y2={88 + c * 6} stroke={color} strokeWidth="8.5" strokeLinecap="round" />
+            <circle cx="200" cy={72 + c * 6} r="13" fill="#0f172a" stroke="#64748b" strokeWidth="2" />
+            <path
+              d={`M 172 ${90 + c * 6} L 228 ${90 + c * 6} L 216 ${146 + c * 6} L 184 ${146 + c * 6} Z`}
+              fill="#1e293b"
+              stroke="#475569"
+              strokeWidth="2"
+            />
+            <path d={`M 174 ${96 + c * 6} L 188 ${138 + c * 6} L 194 ${106 + c * 6} Z`} fill={color} opacity={0.4 + c * 0.5} />
+            <path d={`M 226 ${96 + c * 6} L 212 ${138 + c * 6} L 206 ${106 + c * 6} Z`} fill={color} opacity={0.4 + c * 0.5} />
+            <line x1="190" y1={148 + c * 6} x2="188" y2={176 + c * 4} stroke="#475569" strokeWidth="9" strokeLinecap="round" />
+            <line x1="210" y1={148 + c * 6} x2="212" y2={176 + c * 4} stroke="#475569" strokeWidth="9" strokeLinecap="round" />
+          </g>
+        ),
+        caption: 'Dead Hang — Cuelga relajado 20-30s para estirar y descomprimir',
+      };
+    case 'M6':
+      return {
+        svg: renderRearDeltMachineOrFacePull(c, color, true),
+        caption: 'Face Pull Muy Ligero — Abre el pecho y suelta hombros',
+      };
     default:
       return {
         svg: renderMachineChestPress(c, color),
-        caption: 'Ejecución guiada Menisco Cero',
+        caption: 'Ejecución guiada',
       };
   }
 }
