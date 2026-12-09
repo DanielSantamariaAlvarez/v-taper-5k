@@ -193,7 +193,8 @@ export type GymExerciseId =
   | 'M3'
   | 'M4'
   | 'M5'
-  | 'M6';
+  | 'M6'
+  | 'M7';
 
 export type GymEquipmentCategory = 'machine' | 'cable' | 'bench' | 'morning';
 

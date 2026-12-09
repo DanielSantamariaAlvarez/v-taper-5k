@@ -1007,6 +1007,59 @@ export const GYM_EXERCISES_CATALOG: GymExerciseDefinition[] = [
       },
     ],
   },
+  {
+    id: 'M7',
+    code: 'M7',
+    name: 'Elevación de Rodillas Colgado',
+    subtitle: 'Abdomen Inferior y Fuerza de Agarre (Día Libre)',
+    equipmentLabel: 'Barra de Dominadas',
+    equipmentCategory: 'morning',
+    suggestedRepRange: '10-12 reps',
+    recommendedRestSeconds: 60,
+    description:
+      'Excelente trabajo para el abdomen inferior y la zona media en los días sin pesas nocturnas, aprovechando la barra para descomprimir la espalda.',
+    executionSteps: [
+      'Sube desde un escalón y tómate de la barra al ancho de los hombros con el torso quieto.',
+      'Exhala mientras subes las rodillas hacia el pecho enroscando ligeramente la pelvis arriba (no solo subas las piernas).',
+      'Sostén 1 segundo apretando el abdomen y baja despacio en 2-3 segundos sin balancearte.',
+      'Al terminar, apoya los pies suavemente en el escalón sin saltar.',
+    ],
+    meniscusSafetyNote:
+      'Usa siempre el escalón para subir y bajar; evita caer de golpe al soltarte de la barra.',
+    progressionTip:
+      'Domina 3×12 sin balanceo antes de intentar subir con las piernas más extendidas.',
+    primaryMuscles: ['abs_rectus'],
+    secondaryMuscles: ['obliques', 'forearms'],
+    primaryMusclesLabel: 'Abdomen Inferior / Recto',
+    secondaryMusclesLabel: 'Oblicuos, Antebrazos',
+    alternatives: [
+      {
+        id: 'M7-alt1',
+        name: 'Elevación de Rodillas en Silla Romana (Espalda Apoyada)',
+        equipmentLabel: 'Estación de Fondos / Silla Romana',
+        whyItWorks:
+          'Mismo foco en abdomen bajo sin cansar las manos ni el agarre.',
+        executionSteps: [
+          'Apoya antebrazos y espalda firme contra el respaldo.',
+          'Sube las rodillas al pecho exhalando y baja en 2-3 segundos controlados.',
+        ],
+        meniscusSafetyNote:
+          'Baja apoyando los pies en los escalones laterales con calma.',
+      },
+      {
+        id: 'M7-alt2',
+        name: 'Dead Bug Controlado en Colchoneta',
+        equipmentLabel: 'Colchoneta',
+        whyItWorks:
+          'Alternativa sin barra si las estaciones están ocupadas.',
+        executionSteps: [
+          'Acostado boca arriba con lumbar pegada al suelo, extiende lento brazo y pierna contrarios exhalando.',
+        ],
+        meniscusSafetyNote:
+          'Cero impacto articular.',
+      },
+    ],
+  },
 ];
 
 export function getGymExerciseById(

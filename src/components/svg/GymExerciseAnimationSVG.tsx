@@ -1108,6 +1108,32 @@ function renderGymScene(
         svg: renderRearDeltMachineOrFacePull(c, color, true),
         caption: 'Face Pull Muy Ligero — Abre el pecho y suelta hombros',
       };
+    case 'M7':
+      return {
+        svg: (
+          <g>
+            <line x1="90" y1="28" x2="310" y2="28" stroke="#cbd5e1" strokeWidth="6" strokeLinecap="round" />
+            <line x1="110" y1="28" x2="110" y2="190" stroke="#334155" strokeWidth="4" />
+            <line x1="290" y1="28" x2="290" y2="190" stroke="#334155" strokeWidth="4" />
+            <line x1="55" y1="190" x2="345" y2="190" stroke="#334155" strokeWidth="2" />
+            {/* Hanging Arms & Torso (Side View) */}
+            <line x1="196" y1="28" x2="196" y2="78" stroke="#64748b" strokeWidth="8.5" strokeLinecap="round" />
+            <circle cx="200" cy="66" r="12" fill="#0f172a" stroke="#64748b" strokeWidth="2" />
+            <line x1="196" y1="80" x2="196" y2="130" stroke="#334155" strokeWidth="20" strokeLinecap="round" />
+            <rect x="190" y="100" width="16" height="28" rx="5" fill={color} opacity={0.35 + c * 0.6} />
+            {/* Knees Raising Up Toward Chest */}
+            <path
+              d={`M 196 130 L ${202 + c * 38} ${160 - c * 46} L ${196 + c * 26} ${184 - c * 40}`}
+              fill="none"
+              stroke={color}
+              strokeWidth="10"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
+        ),
+        caption: 'Elevación de Rodillas Colgado — Sube exhalando sin balancearte',
+      };
     default:
       return {
         svg: renderMachineChestPress(c, color),

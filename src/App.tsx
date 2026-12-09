@@ -53,7 +53,7 @@ function getNavigationItems(trainingMode: TrainingMode): Array<{
       },
       {
         id: 'catalog',
-        label: 'Catálogo Gym (18)',
+        label: 'Catálogo Gym (19)',
         shortLabel: 'Catálogo',
         icon: <BookOpen className="w-4 h-4" />,
       },

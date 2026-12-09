@@ -104,6 +104,10 @@ const GYM_VARIANT_PHOTOS: Record<string, GymPhotoPair> = {
   M6: buildPhotoPair('Face_Pull', 'Face Pull Ligero en Polea'),
   'M6-alt1': buildPhotoPair('Band_Pull_Apart', 'Apertura con Banda Elástica'),
   'M6-alt2': buildPhotoPair('Chest_And_Front_Of_Shoulder_Stretch', 'Estiramiento de Pecho en Columna'),
+
+  M7: buildPhotoPair('Hanging_Leg_Raise', 'Elevación de Rodillas Colgado'),
+  'M7-alt1': buildPhotoPair('Flat_Bench_Lying_Leg_Raise', 'Elevación de Rodillas con Apoyo'),
+  'M7-alt2': buildPhotoPair('Dead_Bug', 'Dead Bug en Colchoneta'),
 };
 
 export function getGymRealPhotos(
