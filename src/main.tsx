@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { App } from './App';
@@ -17,4 +18,23 @@ export function mountApplication(): void {
   );
 }
 
+// Registers the offline Service Worker so the app works without mobile data at the gym
+export function registerOfflineServiceWorker(): void {
+  if (
+    typeof window === 'undefined' ||
+    !('serviceWorker' in navigator) ||
+    !import.meta.env.PROD
+  ) {
+    return;
+  }
+
+  window.addEventListener('load', () => {
+    const swUrl = `${import.meta.env.BASE_URL}sw.js`;
+    navigator.serviceWorker.register(swUrl).catch(() => {
+      // Silently ignore registration errors in unsupported environments
+    });
+  });
+}
+
 mountApplication();
+registerOfflineServiceWorker();
